@@ -1,0 +1,278 @@
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import time
+import urllib.parse
+import urllib.request
+from dataclasses import asdict, dataclass
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+USER_AGENT = "FootballTop5QuizBuilder/1.0 (contact: example@example.com)"
+
+# 初期シード（5大リーグの主力・著名選手＋日本人）
+SEED_PLAYERS: list[str] = [
+    "アーリング・ハーランド", "ケヴィン・デ・ブライネ", "モハメド・サラー", "ブカヨ・サカ",
+    "マルティン・ウーデゴール", "ロドリ (サッカー選手)", "フィル・フォーデン", "コール・パーマー",
+    "デクラン・ライス", "ブルーノ・フェルナンデス", "アレクサンデル・イサク", "フロリアン・ヴィルツ",
+    "ジュード・ベリンガム", "キリアン・エムバペ", "ヴィニシウス・ジュニオール", "ラミン・ヤマル",
+    "ペドリ", "ガビ", "フェデリコ・バルベルデ", "アントワーヌ・グリーズマン",
+    "ロベルト・レヴァンドフスキ", "ラフィーニャ", "ニコ・ウィリアムズ", "フリアン・アルバレス",
+    "ハリー・ケイン", "ジャマル・ムシアラ", "ヨシュア・キミッヒ", "ニコ・シュロッターベック",
+    "グレゴール・コベル", "シャビ・シモンズ", "オマル・マルムシュ", "ラウタロ・マルティネス",
+    "ニコロ・バレッラ", "アレッサンドロ・バストーニ", "ラファエル・レオン", "テオ・エルナンデス",
+    "クヴィチャ・クヴァラツヘリア", "ドゥシャン・ヴラホヴィッチ", "パウロ・ディバラ", "ジャンルイジ・ドンナルンマ",
+    "ウスマン・デンベレ", "ブラッドリー・バルコラ", "ウォーレン・ザイール＝エメリ", "デジレ・ドゥエ",
+    "アクラフ・ハキミ", "ジョナサン・デイヴィッド", "メイソン・グリーンウッド", "アレクサンドル・ラカゼット",
+    "遠藤航", "三笘薫", "鎌田大地", "久保建英", "南野拓実", "伊藤洋輝", "堂安律", "菅原由勢",
+    "佐野海舟", "鈴木唯人", "町野修斗", "藤田譲瑠チマ", "町田浩樹", "瀬古歩夢", "中村敬斗", "高井幸大",
+    "田中碧", "鈴木彩艶", "香川真司", "長友佑都", "岡崎慎司", "本田圭佑", "中田英寿", "吉田麻也",
+    "冨安健洋", "浅野拓磨", "板倉滉", "長谷部誠", "ヴィクトル・ギェケレシュ", "ベンヤミン・シェシュコ",
+    "マーカス・ラッシュフォード", "エンソ・フェルナンデス", "モイセス・カイセド", "ウィリアム・サリバ",
+    "サリバ", "アリソン・ベッカー", "エデルソン・モラレス", "ティボ・クルトワ", "マルク＝アンドレ・テア・シュテーゲン",
+    "リュディガー", "ダヨ・ウパメカノ", "クリスティアン・プリシッチ", "アドリアン・ラビオ", "マッテオ・グエンドゥジ",
+    "ルカ・モドリッチ", "トニ・クロース", "イルカイ・ギュンドアン", "ベルナルド・シウバ", "ジャック・グリーリッシュ",
+    "コディ・ガクポ", "ルイス・ディアス", "アレクシス・マック・アリスター", "クリスティアン・ロメロ", "ペドロ・ポロ",
+]
+
+SEARCH_QUERIES: list[str] = [
+    "プレミアリーグ サッカー選手",
+    "ラ・リーガ サッカー選手",
+    "セリエA サッカー選手",
+    "ブンデスリーガ サッカー選手",
+    "リーグ・アン サッカー選手",
+]
+
+
+@dataclass
+class ClubEntry:
+    club: str
+    years: str
+    is_current: bool
+    is_reserve: bool
+
+
+@dataclass
+class PlayerRecord:
+    id: str
+    name: str
+    position: str
+    clubs: list[ClubEntry]
+    source_url: str
+
+
+def api_get_json(url: str, retries: int = 3) -> dict[str, Any]:
+    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+    for attempt in range(retries):
+        try:
+            with urllib.request.urlopen(req, timeout=20) as res:
+                return json.loads(res.read().decode("utf-8"))
+        except Exception:
+            if attempt == retries - 1:
+                raise
+            time.sleep(1.0 * (attempt + 1))
+    return {}
+
+
+def search_candidate_titles(query: str, lang: str = "ja", limit: int = 40) -> list[str]:
+    params = {
+        "action": "query",
+        "format": "json",
+        "list": "search",
+        "srnamespace": "0",
+        "srlimit": str(limit),
+        "srsearch": query,
+    }
+    url = f"https://{lang}.wikipedia.org/w/api.php?{urllib.parse.urlencode(params)}"
+    data = api_get_json(url)
+    hits = data.get("query", {}).get("search", [])
+    return [h["title"] for h in hits if "title" in h]
+
+
+def fetch_wikitext(title: str, lang: str = "ja", cache_dir: Path | None = None) -> str:
+    if cache_dir:
+        cache_dir.mkdir(parents=True, exist_ok=True)
+        cache_file = cache_dir / f"{lang}_{urllib.parse.quote(title, safe='')}.txt"
+        if cache_file.exists():
+            return cache_file.read_text(encoding="utf-8")
+
+    params = {
+        "action": "query",
+        "format": "json",
+        "formatversion": "2",
+        "prop": "revisions",
+        "rvslots": "main",
+        "rvprop": "content",
+        "redirects": "1",
+        "titles": title,
+    }
+    url = f"https://{lang}.wikipedia.org/w/api.php?{urllib.parse.urlencode(params)}"
+    data = api_get_json(url)
+    pages = data.get("query", {}).get("pages", [])
+    if not pages or pages[0].get("missing"):
+        raise ValueError(f"Missing page: {title}")
+
+    text = pages[0]["revisions"][0]["slots"]["main"]["content"]
+    if cache_dir:
+        cache_file.write_text(text, encoding="utf-8")
+    return text
+
+
+def clean_wiki_text(raw: str) -> str:
+    text = re.sub(r"<ref[^>]*>.*?</ref>", "", raw, flags=re.S)
+    text = re.sub(r"<ref[^/>]*/\s*>", "", text)
+    text = re.sub(r"<!--.*?-->", "", text, flags=re.S)
+    text = re.sub(r"\[\[[^\]|]+\|([^\]]+)\]\]", r"\1", text)
+    text = re.sub(r"\[\[([^\]]+)\]\]", r"\1", text)
+    text = re.sub(r"\{\{[^{}]*\}\}", "", text)
+    text = text.replace("'''", "").replace("''", "")
+    text = re.sub(r"&nbsp;", " ", text)
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def split_items(val: str) -> list[str]:
+    parts = re.split(r"<br\s*/?>|\r?\n", val, flags=re.I)
+    return [cleaned for p in parts if (cleaned := clean_wiki_text(p))]
+
+
+def extract_infobox(wikitext: str) -> dict[str, str]:
+    m = re.search(r"\{\{\s*(?:Infobox|サッカー選手)[^\n]*\n(.*?)\n\}\}", wikitext, flags=re.S | re.I)
+    if not m:
+        return {}
+    fields: dict[str, str] = {}
+    key: str | None = None
+    buf: list[str] = []
+    for line in m.group(1).splitlines():
+        km = re.match(r"^\s*\|\s*([a-zA-Z0-9_・\-]+)\s*=\s*(.*)$", line)
+        if km:
+            if key is not None:
+                fields[key] = "\n".join(buf).strip()
+            key = km.group(1).strip().lower()
+            buf = [km.group(2)]
+        elif key is not None:
+            buf.append(line)
+    if key is not None:
+        fields[key] = "\n".join(buf).strip()
+    return fields
+
+
+def normalize_position(raw_pos: str) -> str:
+    s = clean_wiki_text(raw_pos).upper()
+    if "GK" in s or "ゴールキーパー" in raw_pos:
+        return "GK"
+    if "DF" in s or "ディフェンダー" in raw_pos or "バック" in raw_pos:
+        return "DF"
+    if "FW" in s or "フォワード" in raw_pos or "ストライカー" in raw_pos:
+        return "FW"
+    return "MF"
+
+
+def parse_clubs(clubs_raw: str, years_raw: str) -> list[ClubEntry]:
+    clubs = split_items(clubs_raw)
+    years = split_items(years_raw)
+    out: list[ClubEntry] = []
+    for i, club in enumerate(clubs):
+        yr = years[i] if i < len(years) else ""
+        is_current = bool(re.search(r"[-–—−]\s*$", yr)) or ("現在" in yr)
+        is_reserve = bool(re.search(r"(?:2|II|B|U-?23|リザーブ|セカンド)$", club))
+        out.append(ClubEntry(club=club, years=yr, is_current=is_current, is_reserve=is_reserve))
+    return out
+
+
+def slugify_id(title: str) -> str:
+    base = re.sub(r"[^a-zA-Z0-9]+", "_", title.lower()).strip("_")
+    return base or f"player_{abs(hash(title)) % 100000}"
+
+
+def build_record(title: str, cache_dir: Path) -> PlayerRecord | None:
+    wikitext = fetch_wikitext(title, lang="ja", cache_dir=cache_dir)
+    fields = extract_infobox(wikitext)
+    if not fields:
+        return None
+
+    clubs_raw = fields.get("clubs") or fields.get("クラブ経歴") or fields.get("所属クラブ") or ""
+    years_raw = fields.get("years") or fields.get("在籍年") or ""
+    clubs = parse_clubs(clubs_raw, years_raw)
+    if len(clubs) < 2:
+        return None
+
+    pos_raw = fields.get("position") or fields.get("positions") or fields.get("ポジション") or ""
+    position = normalize_position(pos_raw)
+    clean_name = re.sub(r"\s*\([^)]*\)\s*$", "", title).strip() or title
+    source_url = f"https://ja.wikipedia.org/wiki/{urllib.parse.quote(title.replace(' ', '_'))}"
+
+    return PlayerRecord(
+        id=slugify_id(title),
+        name=clean_name,
+        position=position,
+        clubs=clubs,
+        source_url=source_url,
+    )
+
+
+def collect_candidates(target_count: int) -> list[str]:
+    seen: set[str] = set()
+    ordered: list[str] = []
+
+    for title in SEED_PLAYERS:
+        if title not in seen:
+            seen.add(title)
+            ordered.append(title)
+
+    if len(ordered) < target_count * 2:
+        for q in SEARCH_QUERIES:
+            try:
+                for title in search_candidate_titles(q, limit=40):
+                    if title not in seen:
+                        seen.add(title)
+                        ordered.append(title)
+                time.sleep(0.3)
+            except Exception:
+                continue
+
+    return ordered
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--target", type=int, default=100, help="出力する選手数（既定: 100）")
+    parser.add_argument("--out", type=Path, default=Path("players_top5_100.json"))
+    parser.add_argument("--cache-dir", type=Path, default=Path(".cache/wiki"))
+    parser.add_argument("--delay", type=float, default=0.35)
+    args = parser.parse_args()
+
+    candidates = collect_candidates(args.target)
+    records: list[PlayerRecord] = []
+    used_ids: set[str] = set()
+
+    for title in candidates:
+        if len(records) >= args.target:
+            break
+        try:
+            rec = build_record(title, cache_dir=args.cache_dir)
+            if not rec:
+                continue
+            if rec.id in used_ids:
+                rec.id = f"{rec.id}_{len(records) + 1}"
+            used_ids.add(rec.id)
+            records.append(rec)
+            print(f"[{len(records)}/{args.target}] OK: {rec.name} ({rec.position}, {len(rec.clubs)} clubs)")
+        except Exception as exc:
+            print(f"[SKIP] {title}: {exc}")
+        time.sleep(args.delay)
+
+    payload = {
+        "schema_version": "2.0",
+        "as_of": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
+        "count": len(records),
+        "players": [asdict(r) for r in records],
+    }
+    args.out.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"Wrote {len(records)} players -> {args.out}")
+
+
+if __name__ == "__main__":
+    main()
