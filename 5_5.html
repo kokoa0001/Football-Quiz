@@ -1,0 +1,1014 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>クラブ経歴5択クイズ — ランダム5問</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans JP', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            pitch: {
+              400: '#34d399',
+              500: '#10b981',
+              600: '#059669',
+              700: '#047857',
+              900: '#064e3b',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    @keyframes revealSlide {
+      0% { opacity: 0; transform: translateY(6px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    .reveal-anim {
+      animation: revealSlide 0.22s ease-out both;
+    }
+    .editorial-bg {
+      background-color: #07120e;
+      background-image:
+        radial-gradient(ellipse 80% 45% at 50% -10%, rgba(16, 185, 129, 0.20), transparent 65%),
+        repeating-linear-gradient(
+          90deg,
+          rgba(16, 185, 129, 0.03) 0px,
+          rgba(16, 185, 129, 0.03) 1px,
+          transparent 1px,
+          transparent 72px
+        );
+    }
+  </style>
+</head>
+<body class="editorial-bg min-h-screen text-emerald-50 antialiased selection:bg-emerald-400/30 selection:text-emerald-100">
+  <div class="mx-auto max-w-4xl px-4 py-6 sm:px-6 sm:py-10">
+    <!-- ヘッダー -->
+    <header class="mb-6 rounded-3xl border border-emerald-500/20 bg-emerald-950/55 p-5 shadow-2xl backdrop-blur sm:p-6">
+      <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <div class="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-500/10 px-3 py-1 text-xs font-semibold tracking-wide text-emerald-300">
+            <span>⚽</span>
+            <span>EUROPE TOP 5 · RANDOM 5</span>
+          </div>
+          <h1 class="mt-2.5 text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
+            クラブ経歴5択クイズ
+          </h1>
+          <p class="mt-1 text-sm text-emerald-200/75">
+            在籍クラブのヒントから選手を特定。5問ランダム出題の合計スコアを競います。
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            id="toggleLoaderBtn"
+            type="button"
+            class="rounded-xl border border-emerald-400/30 bg-emerald-900/50 px-3.5 py-2 text-xs font-bold text-emerald-100 transition hover:bg-emerald-800/70"
+          >
+            JSONデータ読込
+          </button>
+          <button
+            id="newSessionHeaderBtn"
+            type="button"
+            class="rounded-xl bg-emerald-500 px-4 py-2 text-xs font-extrabold text-emerald-950 shadow-lg shadow-emerald-950/60 transition hover:bg-emerald-400"
+          >
+            新しい5問を開始
+          </button>
+        </div>
+      </div>
+
+      <!-- データソース表示バー -->
+      <div class="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-emerald-500/15 pt-3 text-xs text-emerald-200/70">
+        <div id="sourceStatus" class="flex items-center gap-2">
+          <span class="inline-block h-2 w-2 rounded-full bg-emerald-400"></span>
+          <span>データ読込中...</span>
+        </div>
+        <div id="poolCountBadge" class="rounded-lg bg-emerald-900/60 px-2.5 py-1 font-semibold text-emerald-200">
+          プール: 0名
+        </div>
+      </div>
+    </header>
+
+    <!-- JSONローダーパネル（ドラッグ＆ドロップ / ファイル選択 / 貼り付け） -->
+    <section
+      id="loaderPanel"
+      class="mb-6 hidden rounded-3xl border border-emerald-500/25 bg-emerald-950/75 p-5 shadow-xl backdrop-blur"
+    >
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-sm font-bold text-white">JSONデータ読込（<code>players_top5_100.json</code> 互換）</h2>
+          <p class="text-xs text-emerald-200/70">
+            <code>players[].name</code>, <code>position</code>, <code>clubs[].club/years/is_current/is_reserve</code> に対応します。
+          </p>
+        </div>
+        <button
+          id="reloadFallbackBtn"
+          type="button"
+          class="rounded-xl border border-emerald-500/30 bg-emerald-900/50 px-3 py-1.5 text-xs font-semibold text-emerald-200 hover:bg-emerald-800/60"
+        >
+          サンプル／再取得に戻す
+        </button>
+      </div>
+
+      <!-- ドラッグ＆ドロップ領域 -->
+      <div
+        id="dropZone"
+        class="mt-4 flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-emerald-500/35 bg-emerald-950/60 px-4 py-6 text-center transition hover:border-emerald-400/70"
+      >
+        <p class="text-sm font-semibold text-emerald-100">
+          ここに JSON ファイルをドラッグ＆ドロップ
+        </p>
+        <p class="mt-1 text-xs text-emerald-300/70">または</p>
+        <label class="mt-2.5 cursor-pointer rounded-xl bg-emerald-500/20 px-4 py-2 text-xs font-bold text-emerald-200 ring-1 ring-emerald-400/40 transition hover:bg-emerald-500/30">
+          ファイルを選択
+          <input id="jsonFileInput" type="file" accept=".json,application/json" class="hidden" />
+        </label>
+      </div>
+
+      <!-- JSONテキスト貼り付け -->
+      <div class="mt-4">
+        <label for="jsonPasteArea" class="mb-1.5 block text-xs font-semibold text-emerald-200">
+          JSONを直接貼り付け
+        </label>
+        <textarea
+          id="jsonPasteArea"
+          rows="4"
+          placeholder='{"players":[{"id":"haaland","name":"アーリング・ハーランド","position":"FW","clubs":[{"club":"ブリン","years":"2016–2017"}]}]}'
+          class="w-full rounded-2xl border border-emerald-500/25 bg-slate-950/80 p-3 font-mono text-xs text-emerald-100 placeholder:text-emerald-200/35 focus:border-emerald-400 focus:outline-none"
+        ></textarea>
+        <div class="mt-2.5 flex flex-wrap items-center justify-between gap-2">
+          <div id="loaderFeedback" class="text-xs text-emerald-200/80"></div>
+          <button
+            id="applyPasteBtn"
+            type="button"
+            class="rounded-xl bg-emerald-500 px-4 py-2 text-xs font-extrabold text-emerald-950 transition hover:bg-emerald-400"
+          >
+            貼り付けたJSONを適用
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5問セッションのステータスバー -->
+    <section class="mb-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
+      <div class="rounded-2xl border border-emerald-500/20 bg-emerald-950/50 p-3.5">
+        <div class="text-[11px] font-medium text-emerald-300/70">出題</div>
+        <div id="qCounter" class="mt-0.5 text-xl font-extrabold text-white">1 / 5</div>
+      </div>
+      <div class="rounded-2xl border border-emerald-500/20 bg-emerald-950/50 p-3.5">
+        <div class="text-[11px] font-medium text-emerald-300/70">合計スコア</div>
+        <div id="scoreCounter" class="mt-0.5 text-xl font-extrabold text-emerald-300">0 pt</div>
+      </div>
+      <div class="rounded-2xl border border-emerald-500/20 bg-emerald-950/50 p-3.5">
+        <div class="text-[11px] font-medium text-emerald-300/70">正解数</div>
+        <div id="correctCounter" class="mt-0.5 text-xl font-extrabold text-white">0 / 0</div>
+      </div>
+      <div class="rounded-2xl border border-emerald-500/20 bg-emerald-950/50 p-3.5">
+        <div class="text-[11px] font-medium text-emerald-300/70">この問題の予定点</div>
+        <div id="potentialCounter" class="mt-0.5 text-xl font-extrabold text-amber-300">100 pt</div>
+      </div>
+    </section>
+
+    <!-- クイズ出題カード -->
+    <main id="quizCard" class="rounded-3xl border border-emerald-500/25 bg-emerald-950/65 p-5 shadow-2xl backdrop-blur sm:p-7">
+      <!-- ラウンドコントロール -->
+      <div class="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-emerald-500/15 pb-4">
+        <div class="flex flex-wrap items-center gap-2">
+          <span id="hintBadge" class="rounded-full bg-emerald-500/15 px-3 py-1 text-xs font-bold text-emerald-200 ring-1 ring-emerald-400/30">
+            開示クラブ: 1 / 1
+          </span>
+          <span id="costBadge" class="rounded-full bg-slate-900/70 px-3 py-1 text-xs font-semibold text-emerald-200/80">
+            ヒントコスト -15pt/枚 · 誤答 -20pt
+          </span>
+        </div>
+        <button
+          id="revealClubBtn"
+          type="button"
+          class="rounded-xl border border-amber-400/40 bg-amber-400/15 px-4 py-2 text-xs font-extrabold text-amber-200 transition hover:bg-amber-400/25 disabled:cursor-not-allowed disabled:opacity-40"
+        >
+          次のクラブを開く
+        </button>
+      </div>
+
+      <!-- クラブ経歴タイムライン -->
+      <section aria-label="クラブ経歴ヒント" class="mb-6">
+        <div class="mb-3 flex items-center justify-between">
+          <h2 class="text-sm font-bold tracking-wide text-emerald-100">クラブ経歴（古い順 → 現在）</h2>
+          <span class="text-xs text-emerald-300/60">1つずつ開示して推理</span>
+        </div>
+        <ol id="clubList" class="space-y-2.5"></ol>
+      </section>
+
+      <!-- 5択ボタン -->
+      <section aria-label="5択選択肢">
+        <h2 class="mb-3 text-sm font-bold tracking-wide text-emerald-100">この選手はだれ？（5択）</h2>
+        <div id="choicesGrid" class="grid grid-cols-1 gap-3 sm:grid-cols-2"></div>
+      </section>
+
+      <!-- ラウンド結果フィードバック -->
+      <section id="roundFeedback" class="mt-6 hidden rounded-2xl border p-5 reveal-anim">
+        <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <div id="feedbackHeading" class="text-lg font-extrabold"></div>
+            <p id="feedbackSub" class="mt-1 text-xs text-emerald-100/80"></p>
+            <a
+              id="feedbackSourceLink"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mt-2.5 hidden inline-flex items-center gap-1 text-xs font-semibold text-emerald-300 underline decoration-emerald-400/50 underline-offset-4 hover:text-emerald-200"
+            >
+              Wikipedia / ソースを確認 ↗
+            </a>
+          </div>
+          <button
+            id="nextRoundBtn"
+            type="button"
+            class="shrink-0 rounded-xl bg-emerald-500 px-5 py-3 text-sm font-extrabold text-emerald-950 shadow-lg transition hover:bg-emerald-400"
+          >
+            次の問題へ →
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- 5問終了後のサマリー画面 -->
+    <section
+      id="summaryCard"
+      class="hidden rounded-3xl border border-emerald-400/35 bg-emerald-950/75 p-6 shadow-2xl backdrop-blur reveal-anim sm:p-8"
+    >
+      <div class="text-center">
+        <div class="mx-auto inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-500/20 text-3xl ring-1 ring-emerald-400/40">
+          🏆
+        </div>
+        <h2 class="mt-3 text-2xl font-extrabold text-white sm:text-3xl">5問セッション結果</h2>
+        <p class="mt-1 text-sm text-emerald-200/75">
+          ランダム5問の合計スコアと経歴レビューです。
+        </p>
+
+        <div class="mx-auto mt-6 grid max-w-xl grid-cols-3 gap-3">
+          <div class="rounded-2xl border border-emerald-500/25 bg-slate-950/55 p-4">
+            <div class="text-xs text-emerald-300/70">合計スコア</div>
+            <div id="summaryScore" class="mt-1 text-2xl font-extrabold text-emerald-300">0 pt</div>
+          </div>
+          <div class="rounded-2xl border border-emerald-500/25 bg-slate-950/55 p-4">
+            <div class="text-xs text-emerald-300/70">正解率</div>
+            <div id="summaryAccuracy" class="mt-1 text-2xl font-extrabold text-white">0%</div>
+          </div>
+          <div class="rounded-2xl border border-emerald-500/25 bg-slate-950/55 p-4">
+            <div class="text-xs text-emerald-300/70">正解数</div>
+            <div id="summaryCorrect" class="mt-1 text-2xl font-extrabold text-amber-300">0 / 5</div>
+          </div>
+        </div>
+
+        <!-- 絵文字サマリー＆コピー -->
+        <div class="mx-auto mt-5 max-w-xl rounded-2xl border border-emerald-500/20 bg-slate-950/65 p-4 text-left">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold text-emerald-200">シェア用サマリー</span>
+            <button
+              id="copyEmojiBtn"
+              type="button"
+              class="rounded-lg border border-emerald-400/35 bg-emerald-500/15 px-3 py-1 text-xs font-bold text-emerald-200 transition hover:bg-emerald-500/25"
+            >
+              コピー
+            </button>
+          </div>
+          <pre id="emojiSummaryBox" class="mt-2 whitespace-pre-wrap font-mono text-xs leading-relaxed text-emerald-100"></pre>
+          <div id="copyStatus" class="mt-1.5 text-xs text-emerald-300"></div>
+        </div>
+
+        <div class="mt-6 flex flex-wrap justify-center gap-3">
+          <button
+            id="playAgainRandom5Btn"
+            type="button"
+            class="rounded-xl bg-emerald-500 px-6 py-3 text-sm font-extrabold text-emerald-950 shadow-lg transition hover:bg-emerald-400"
+          >
+            Play Again (New Random 5)
+          </button>
+        </div>
+      </div>
+
+      <!-- 問題ごとの結果一覧 -->
+      <div class="mt-8 border-t border-emerald-500/20 pt-6">
+        <h3 class="mb-3 text-sm font-bold text-emerald-100">問題ごとの結果一覧</h3>
+        <div id="summaryList" class="space-y-3"></div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    /**
+     * オフライン／fetch失敗時のフォールバック用サンプル（欧州5大リーグ中心）
+     */
+    const SAMPLE_PLAYERS = [
+      {
+        id: 'erling_haaland',
+        name: 'アーリング・ハーランド',
+        position: 'FW',
+        source_url: 'https://ja.wikipedia.org/wiki/%E3%82%A2%E3%83%BC%E3%83%AA%E3%83%B3%E3%82%B0%E3%83%BB%E3%83%8F%E3%83%BC%E3%83%A9%E3%83%B3%E3%83%89',
+        clubs: [
+          { club: 'ブリン2', years: '2015–2016', is_current: false, is_reserve: true },
+          { club: 'ブリン', years: '2016–2017', is_current: false, is_reserve: false },
+          { club: 'モルデ', years: '2017–2019', is_current: false, is_reserve: false },
+          { club: 'レッドブル・ザルツブルク', years: '2019–2020', is_current: false, is_reserve: false },
+          { club: 'ボルシア・ドルトムント', years: '2020–2022', is_current: false, is_reserve: false },
+          { club: 'マンチェスター・シティ', years: '2022–', is_current: true, is_reserve: false },
+        ],
+      },
+      {
+        id: 'kevin_de_bruyne',
+        name: 'ケヴィン・デ・ブライネ',
+        position: 'MF',
+        source_url: 'https://ja.wikipedia.org/wiki/%E3%82%B1%E3%83%B4%E3%82%A3%E3%83%B3%E3%83%BB%E3%83%87%E3%83%BB%E3%83%96%E3%83%A9%E3%82%A4%E3%83%8D',
+        clubs: [
+          { club: 'ヘンク', years: '2008–2012', is_current: false, is_reserve: false },
+          { club: 'チェルシー', years: '2012–2014', is_current: false, is_reserve: false },
+          { club: 'ヴェルダー・ブレーメン', years: '2012–2013', is_current: false, is_reserve: false },
+          { club: 'VfLヴォルフスブルク', years: '2014–2015', is_current: false, is_reserve: false },
+          { club: 'マンチェスター・シティ', years: '2015–2025', is_current: false, is_reserve: false },
+          { club: 'SSCナポリ', years: '2025–', is_current: true, is_reserve: false },
+        ],
+      },
+      {
+        id: 'kylian_mbappe',
+        name: 'キリアン・エムバペ',
+        position: 'FW',
+        source_url: 'https://ja.wikipedia.org/wiki/%E3%82%AD%E3%83%AA%E3%82%A2%E3%83%B3%E3%83%BB%E3%82%A8%E3%83%A0%E3%83%90%E3%83%9A',
+        clubs: [
+          { club: 'ASモナコ II', years: '2015–2016', is_current: false, is_reserve: true },
+          { club: 'ASモナコ', years: '2015–2018', is_current: false, is_reserve: false },
+          { club: 'パリ・サンジェルマン', years: '2017–2024', is_current: false, is_reserve: false },
+          { club: 'レアル・マドリード', years: '2024–', is_current: true, is_reserve: false },
+        ],
+      },
+      {
+        id: 'jude_bellingham',
+        name: 'ジュード・ベリンガム',
+        position: 'MF',
+        source_url: 'https://ja.wikipedia.org/wiki/%E3%82%B8%E3%83%A5%E3%83%BC%E3%83%89%E3%83%BB%E3%83%99%E3%83%AA%E3%83%B3%E3%82%AC%E3%83%A0',
+        clubs: [
+          { club: 'バーミンガム・シティ', years: '2019–2020', is_current: false, is_reserve: false },
+          { club: 'ボルシア・ドルトムント', years: '2020–2023', is_current: false, is_reserve: false },
+          { club: 'レアル・マドリード', years: '2023–', is_current: true, is_reserve: false },
+        ],
+      },
+      {
+        id: 'kaoru_mitoma',
+        name: '三笘薫',
+        position: 'MF',
+        source_url: 'https://ja.wikipedia.org/wiki/%E4%B8%89%E8%8B%9B%E8%96%AB',
+        clubs: [
+          { club: '川崎フロンターレ', years: '2018–2021', is_current: false, is_reserve: false },
+          { club: 'ブライトン・アンド・ホーヴ・アルビオン', years: '2021–', is_current: true, is_reserve: false },
+          { club: 'ロイヤル・ユニオン・サン＝ジロワーズ', years: '2021–2022', is_current: false, is_reserve: false },
+        ],
+      },
+      {
+        id: 'takefusa_kubo',
+        name: '久保建英',
+        position: 'MF',
+        source_url: 'https://ja.wikipedia.org/wiki/%E4%B9%85%E4%BF%9D%E5%BB%BA%E8%8B%B1',
+        clubs: [
+          { club: 'FC東京', years: '2016–2019', is_current: false, is_reserve: false },
+          { club: 'レアル・マドリード', years: '2019–2022', is_current: false, is_reserve: false },
+          { club: 'RCDマジョルカ', years: '2019–2020', is_current: false, is_reserve: false },
+          { club: 'ビジャレアルCF', years: '2020–2021', is_current: false, is_reserve: false },
+          { club: 'レアル・ソシエダ', years: '2022–', is_current: true, is_reserve: false },
+        ],
+      },
+      {
+        id: 'alexander_isak',
+        name: 'アレクサンデル・イサク',
+        position: 'FW',
+        source_url: 'https://ja.wikipedia.org/wiki/%E3%82%A2%E3%83%AC%E3%82%AF%E3%82%B5%E3%83%B3%E3%83%87%E3%83%AB%E3%83%BB%E3%82%A4%E3%82%B5%E3%82%AF',
+        clubs: [
+          { club: 'AIK', years: '2016–2017', is_current: false, is_reserve: false },
+          { club: 'ボルシア・ドルトムント', years: '2017–2019', is_current: false, is_reserve: false },
+          { club: 'レアル・ソシエダ', years: '2019–2022', is_current: false, is_reserve: false },
+          { club: 'ニューカッスル・ユナイテッド', years: '2022–2025', is_current: false, is_reserve: false },
+          { club: 'リヴァプール', years: '2025–', is_current: true, is_reserve: false },
+        ],
+      },
+      {
+        id: 'martin_odegaard',
+        name: 'マルティン・ウーデゴール',
+        position: 'MF',
+        source_url: 'https://ja.wikipedia.org/wiki/%E3%83%9E%E3%83%AB%E3%83%86%E3%82%A3%E3%83%B3%E3%83%BB%E3%82%A6%E3%83%BC%E3%83%87%E3%82%B4%E3%83%BC%E3%83%AB',
+        clubs: [
+          { club: 'ストレームスゴトセト', years: '2014–2015', is_current: false, is_reserve: false },
+          { club: 'レアル・マドリード', years: '2015–2021', is_current: false, is_reserve: false },
+          { club: 'レアル・ソシエダ', years: '2019–2020', is_current: false, is_reserve: false },
+          { club: 'アーセナル', years: '2021–', is_current: true, is_reserve: false },
+        ],
+      },
+      {
+        id: 'virgil_van_dijk',
+        name: 'フィルジル・ファン・ダイク',
+        position: 'DF',
+        source_url: 'https://ja.wikipedia.org/wiki/%E3%83%95%E3%82%A3%E3%83%AB%E3%82%B8%E3%83%AB%E3%83%BB%E3%83%95%E3%82%A1%E3%83%B3%E3%83%BB%E3%83%80%E3%82%A4%E3%82%AF',
+        clubs: [
+          { club: 'FCフローニンゲン', years: '2011–2013', is_current: false, is_reserve: false },
+          { club: 'セルティックFC', years: '2013–2015', is_current: false, is_reserve: false },
+          { club: 'サウサンプトンFC', years: '2015–2018', is_current: false, is_reserve: false },
+          { club: 'リヴァプールFC', years: '2018–', is_current: true, is_reserve: false },
+        ],
+      },
+      {
+        id: 'alisson_becker',
+        name: 'アリソン・ベッカー',
+        position: 'GK',
+        source_url: 'https://ja.wikipedia.org/wiki/%E3%82%A2%E3%83%AA%E3%82%BD%E3%83%B3%E3%83%BB%E3%83%99%E3%83%83%E3%82%AB%E3%83%BC',
+        clubs: [
+          { club: 'SCインテルナシオナル', years: '2013–2016', is_current: false, is_reserve: false },
+          { club: 'ASローマ', years: '2016–2018', is_current: false, is_reserve: false },
+          { club: 'リヴァプールFC', years: '2018–', is_current: true, is_reserve: false },
+        ],
+      },
+    ];
+
+    const SESSION_SIZE = 5;
+    const BASE_SCORE = 100;
+    const HINT_COST = 15;       // 追加で開示したクラブ1枚あたりのコスト
+    const WRONG_PENALTY = 20;    // 誤答1回あたりのペナルティ
+
+    const state = {
+      pool: [],
+      sourceLabel: '',
+      sessionQuestions: [], // { answer, choices, revealedCount, wrongCount, eliminatedIds, finished, won, earnedScore }
+      currentIdx: 0,
+    };
+
+    const dom = {
+      toggleLoaderBtn: document.getElementById('toggleLoaderBtn'),
+      newSessionHeaderBtn: document.getElementById('newSessionHeaderBtn'),
+      loaderPanel: document.getElementById('loaderPanel'),
+      dropZone: document.getElementById('dropZone'),
+      jsonFileInput: document.getElementById('jsonFileInput'),
+      jsonPasteArea: document.getElementById('jsonPasteArea'),
+      applyPasteBtn: document.getElementById('applyPasteBtn'),
+      reloadFallbackBtn: document.getElementById('reloadFallbackBtn'),
+      loaderFeedback: document.getElementById('loaderFeedback'),
+      sourceStatus: document.getElementById('sourceStatus'),
+      poolCountBadge: document.getElementById('poolCountBadge'),
+      qCounter: document.getElementById('qCounter'),
+      scoreCounter: document.getElementById('scoreCounter'),
+      correctCounter: document.getElementById('correctCounter'),
+      potentialCounter: document.getElementById('potentialCounter'),
+      quizCard: document.getElementById('quizCard'),
+      hintBadge: document.getElementById('hintBadge'),
+      costBadge: document.getElementById('costBadge'),
+      revealClubBtn: document.getElementById('revealClubBtn'),
+      clubList: document.getElementById('clubList'),
+      choicesGrid: document.getElementById('choicesGrid'),
+      roundFeedback: document.getElementById('roundFeedback'),
+      feedbackHeading: document.getElementById('feedbackHeading'),
+      feedbackSub: document.getElementById('feedbackSub'),
+      feedbackSourceLink: document.getElementById('feedbackSourceLink'),
+      nextRoundBtn: document.getElementById('nextRoundBtn'),
+      summaryCard: document.getElementById('summaryCard'),
+      summaryScore: document.getElementById('summaryScore'),
+      summaryAccuracy: document.getElementById('summaryAccuracy'),
+      summaryCorrect: document.getElementById('summaryCorrect'),
+      emojiSummaryBox: document.getElementById('emojiSummaryBox'),
+      copyEmojiBtn: document.getElementById('copyEmojiBtn'),
+      copyStatus: document.getElementById('copyStatus'),
+      playAgainRandom5Btn: document.getElementById('playAgainRandom5Btn'),
+      summaryList: document.getElementById('summaryList'),
+    };
+
+    function shuffle(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    /**
+     * players_top5_100.json 互換スキーマの正規化・検証
+     */
+    function normalizePlayersJson(raw) {
+      const list = Array.isArray(raw) ? raw : raw?.players;
+      if (!Array.isArray(list) || list.length < 5) {
+        throw new Error('5名以上の選手データ（players配列）が必要です。');
+      }
+
+      const normalized = [];
+      for (let i = 0; i < list.length; i++) {
+        const p = list[i];
+        if (!p || typeof p !== 'object') continue;
+        const name = String(p.name || '').trim();
+        if (!name) continue;
+
+        const clubs = Array.isArray(p.clubs)
+          ? p.clubs
+              .map((c) => {
+                if (typeof c === 'string') {
+                  return { club: c.trim(), years: '', is_current: false, is_reserve: false };
+                }
+                if (!c || typeof c !== 'object') return null;
+                const clubName = String(c.club || '').trim();
+                if (!clubName) return null;
+                return {
+                  club: clubName,
+                  years: String(c.years || '').trim(),
+                  is_current: Boolean(c.is_current),
+                  is_reserve: Boolean(c.is_reserve),
+                };
+              })
+              .filter(Boolean)
+          : [];
+
+        if (clubs.length === 0) continue;
+
+        normalized.push({
+          id: String(p.id || `player_${i}_${name}`),
+          name,
+          position: String(p.position || 'MF').trim() || 'MF',
+          source_url: typeof p.source_url === 'string' ? p.source_url.trim() : '',
+          clubs,
+        });
+      }
+
+      if (normalized.length < 5) {
+        throw new Error('有効なクラブ経歴を持つ選手が5名以上必要です。');
+      }
+      return normalized;
+    }
+
+    function computeScore(revealedCount, wrongCount) {
+      const extraHints = Math.max(0, revealedCount - 1);
+      const raw = BASE_SCORE - extraHints * HINT_COST - wrongCount * WRONG_PENALTY;
+      return Math.max(0, raw);
+    }
+
+    /**
+     * プールから重複なしのランダム5問を生成（フィルタなし）
+     */
+    function buildRandomSession(pool) {
+      const count = Math.min(SESSION_SIZE, pool.length);
+      const selectedAnswers = shuffle(pool).slice(0, count);
+
+      return selectedAnswers.map((answer) => {
+        const poolWithoutAnswer = pool.filter((p) => p.id !== answer.id);
+        const distractors = shuffle(poolWithoutAnswer).slice(0, 4);
+        const choices = shuffle([answer, ...distractors]);
+
+        return {
+          answer,
+          choices,
+          revealedCount: 1,
+          wrongCount: 0,
+          eliminatedIds: new Set(),
+          finished: false,
+          won: false,
+          earnedScore: 0,
+        };
+      });
+    }
+
+    function updateSourceBanner() {
+      dom.sourceStatus.innerHTML = `
+        <span class="inline-block h-2 w-2 rounded-full bg-emerald-400"></span>
+        <span>${state.sourceLabel}</span>
+      `;
+      dom.poolCountBadge.textContent = `プール: ${state.pool.length}名`;
+    }
+
+    function startNewSession() {
+      state.sessionQuestions = buildRandomSession(state.pool);
+      state.currentIdx = 0;
+      dom.summaryCard.classList.add('hidden');
+      dom.quizCard.classList.remove('hidden');
+      renderQuestion();
+    }
+
+    function getTotalScoreSoFar() {
+      return state.sessionQuestions.reduce((acc, q) => acc + (q.finished ? q.earnedScore : 0), 0);
+    }
+
+    function getCorrectCountSoFar() {
+      return state.sessionQuestions.reduce((acc, q) => acc + (q.finished && q.won ? 1 : 0), 0);
+    }
+
+    function getFinishedCountSoFar() {
+      return state.sessionQuestions.reduce((acc, q) => acc + (q.finished ? 1 : 0), 0);
+    }
+
+    function renderQuestion() {
+      const q = state.sessionQuestions[state.currentIdx];
+      if (!q) return;
+
+      const totalQ = state.sessionQuestions.length;
+      dom.qCounter.textContent = `${state.currentIdx + 1} / ${totalQ}`;
+      dom.scoreCounter.textContent = `${getTotalScoreSoFar()} pt`;
+      dom.correctCounter.textContent = `${getCorrectCountSoFar()} / ${getFinishedCountSoFar()}`;
+
+      const clubs = q.answer.clubs;
+      const effectiveRevealed = q.finished ? clubs.length : Math.min(q.revealedCount, clubs.length);
+      dom.hintBadge.textContent = `開示クラブ: ${effectiveRevealed} / ${clubs.length}`;
+      dom.potentialCounter.textContent = q.finished
+        ? `${q.earnedScore} pt`
+        : `${computeScore(q.revealedCount, q.wrongCount)} pt`;
+
+      dom.revealClubBtn.disabled = q.finished || q.revealedCount >= clubs.length;
+
+      // クラブ経歴タイムライン描画
+      dom.clubList.innerHTML = '';
+      clubs.forEach((entry, idx) => {
+        const isRevealed = idx < effectiveRevealed;
+        const li = document.createElement('li');
+        li.className = isRevealed
+          ? 'reveal-anim flex items-center justify-between gap-3 rounded-2xl border border-emerald-400/30 bg-emerald-900/45 px-4 py-3'
+          : 'flex items-center justify-between gap-3 rounded-2xl border border-dashed border-emerald-500/20 bg-slate-950/45 px-4 py-3 text-emerald-300/40';
+
+        const left = document.createElement('div');
+        left.className = 'flex min-w-0 items-center gap-3';
+
+        const num = document.createElement('span');
+        num.className = isRevealed
+          ? 'flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-400/20 text-xs font-extrabold text-emerald-200'
+          : 'flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-slate-900 text-xs font-bold text-emerald-400/40';
+        num.textContent = String(idx + 1);
+
+        const titleBox = document.createElement('div');
+        titleBox.className = 'min-w-0';
+
+        const clubName = document.createElement('div');
+        clubName.className = isRevealed
+          ? 'truncate text-sm font-bold text-white'
+          : 'text-sm font-semibold tracking-widest text-emerald-300/40';
+        clubName.textContent = isRevealed ? entry.club : '???';
+        titleBox.appendChild(clubName);
+
+        if (isRevealed && (entry.is_current || entry.is_reserve)) {
+          const tags = document.createElement('div');
+          tags.className = 'mt-0.5 flex flex-wrap gap-1.5';
+          if (entry.is_current) {
+            const tag = document.createElement('span');
+            tag.className = 'rounded bg-emerald-400/20 px-1.5 py-0.5 text-[10px] font-bold text-emerald-200';
+            tag.textContent = '現在';
+            tags.appendChild(tag);
+          }
+          if (entry.is_reserve) {
+            const tag = document.createElement('span');
+            tag.className = 'rounded bg-amber-400/20 px-1.5 py-0.5 text-[10px] font-bold text-amber-200';
+            tag.textContent = 'B/リザーブ';
+            tags.appendChild(tag);
+          }
+          titleBox.appendChild(tags);
+        }
+
+        left.appendChild(num);
+        left.appendChild(titleBox);
+
+        const years = document.createElement('span');
+        years.className = isRevealed
+          ? 'shrink-0 rounded-lg bg-slate-950/60 px-2.5 py-1 text-xs font-medium text-emerald-100/85'
+          : 'shrink-0 text-xs text-emerald-400/35';
+        years.textContent = isRevealed ? (entry.years || '期間不明') : '----';
+
+        li.appendChild(left);
+        li.appendChild(years);
+        dom.clubList.appendChild(li);
+      });
+
+      // 5択描画
+      dom.choicesGrid.innerHTML = '';
+      q.choices.forEach((choice, idx) => {
+        const isEliminated = q.eliminatedIds.has(choice.id);
+        const isAnswer = choice.id === q.answer.id;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+
+        let cls = 'flex items-center justify-between gap-3 rounded-2xl border px-4 py-3.5 text-left transition ';
+        if (q.finished) {
+          if (isAnswer) {
+            cls += 'border-emerald-300 bg-emerald-500/25 text-white ring-2 ring-emerald-300/40';
+          } else if (isEliminated) {
+            cls += 'border-rose-400/35 bg-rose-950/40 text-rose-200/70 opacity-75';
+          } else {
+            cls += 'border-emerald-500/15 bg-slate-950/45 text-emerald-200/60';
+          }
+          btn.disabled = true;
+        } else if (isEliminated) {
+          cls += 'cursor-not-allowed border-rose-400/40 bg-rose-950/45 text-rose-200 line-through opacity-65';
+          btn.disabled = true;
+        } else {
+          cls += 'border-emerald-500/25 bg-slate-950/55 text-white hover:border-emerald-300 hover:bg-emerald-900/60 active:scale-[0.99]';
+        }
+        btn.className = cls;
+
+        const left = document.createElement('div');
+        left.className = 'flex min-w-0 items-center gap-3';
+
+        const key = document.createElement('span');
+        key.className = 'flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-emerald-950 text-xs font-extrabold text-emerald-200 ring-1 ring-emerald-500/30';
+        key.textContent = String(idx + 1);
+
+        const info = document.createElement('div');
+        info.className = 'min-w-0';
+
+        const nameEl = document.createElement('div');
+        nameEl.className = 'truncate text-sm font-bold sm:text-base';
+        nameEl.textContent = choice.name;
+
+        const posEl = document.createElement('div');
+        posEl.className = 'text-[11px] text-emerald-300/70';
+        posEl.textContent = choice.position;
+
+        info.appendChild(nameEl);
+        info.appendChild(posEl);
+        left.appendChild(key);
+        left.appendChild(info);
+
+        btn.appendChild(left);
+
+        if (q.finished && isAnswer) {
+          const badge = document.createElement('span');
+          badge.className = 'rounded-full bg-emerald-400/25 px-2.5 py-0.5 text-xs font-extrabold text-emerald-100';
+          badge.textContent = '✓ 正解';
+          btn.appendChild(badge);
+        } else if (isEliminated) {
+          const badge = document.createElement('span');
+          badge.className = 'text-xs font-bold text-rose-300';
+          badge.textContent = '✕';
+          btn.appendChild(badge);
+        }
+
+        btn.addEventListener('click', () => handleChoice(choice.id));
+        dom.choicesGrid.appendChild(btn);
+      });
+
+      // フィードバック描画
+      if (q.finished) {
+        dom.roundFeedback.classList.remove('hidden');
+        if (q.won) {
+          dom.roundFeedback.className =
+            'mt-6 rounded-2xl border border-emerald-400/40 bg-emerald-900/55 p-5 reveal-anim';
+          dom.feedbackHeading.className = 'text-lg font-extrabold text-emerald-200';
+          dom.feedbackHeading.textContent = `正解！ ${q.answer.name}（+${q.earnedScore}pt）`;
+        } else {
+          dom.roundFeedback.className =
+            'mt-6 rounded-2xl border border-rose-400/40 bg-rose-950/60 p-5 reveal-anim';
+          dom.feedbackHeading.className = 'text-lg font-extrabold text-rose-200';
+          dom.feedbackHeading.textContent = `不正解… 正解は ${q.answer.name}（+0pt）`;
+        }
+        dom.feedbackSub.textContent =
+          `開示クラブ ${effectiveRevealed}/${clubs.length} · 誤答 ${q.wrongCount}回 · ポジション ${q.answer.position}`;
+
+        if (q.answer.source_url) {
+          dom.feedbackSourceLink.href = q.answer.source_url;
+          dom.feedbackSourceLink.classList.remove('hidden');
+        } else {
+          dom.feedbackSourceLink.classList.add('hidden');
+        }
+
+        dom.nextRoundBtn.textContent =
+          state.currentIdx + 1 >= totalQ ? '5問サマリーを見る →' : '次の問題へ →';
+      } else {
+        dom.roundFeedback.classList.add('hidden');
+      }
+    }
+
+    function finishQuestion(q, won) {
+      q.finished = true;
+      q.won = won;
+      q.earnedScore = won ? computeScore(q.revealedCount, q.wrongCount) : 0;
+      q.revealedCount = q.answer.clubs.length;
+      renderQuestion();
+    }
+
+    function handleChoice(choiceId) {
+      const q = state.sessionQuestions[state.currentIdx];
+      if (!q || q.finished || q.eliminatedIds.has(choiceId)) return;
+
+      if (choiceId === q.answer.id) {
+        finishQuestion(q, true);
+      } else {
+        q.eliminatedIds.add(choiceId);
+        q.wrongCount += 1;
+        if (q.revealedCount < q.answer.clubs.length) {
+          q.revealedCount += 1;
+        }
+        const remaining = q.choices.filter((c) => !q.eliminatedIds.has(c.id));
+        if (remaining.length === 0) {
+          finishQuestion(q, false);
+        } else {
+          renderQuestion();
+        }
+      }
+    }
+
+    function buildEmojiSummary() {
+      const totalQ = state.sessionQuestions.length;
+      const totalScore = getTotalScoreSoFar();
+      const correct = getCorrectCountSoFar();
+      const tiles = state.sessionQuestions
+        .map((q) => (q.won ? (q.wrongCount === 0 && q.revealedCount === 1 ? '🟩' : '🟨') : '🟥'))
+        .join('');
+      return `⚽ クラブ経歴5択クイズ (Random 5)\n${tiles}\nスコア: ${totalScore}pt / 正解: ${correct}/${totalQ}`;
+    }
+
+    function renderSummary() {
+      dom.quizCard.classList.add('hidden');
+      dom.summaryCard.classList.remove('hidden');
+
+      const totalQ = state.sessionQuestions.length || 1;
+      const totalScore = getTotalScoreSoFar();
+      const correct = getCorrectCountSoFar();
+      const accuracy = Math.round((correct / totalQ) * 100);
+
+      dom.summaryScore.textContent = `${totalScore} pt`;
+      dom.summaryAccuracy.textContent = `${accuracy}%`;
+      dom.summaryCorrect.textContent = `${correct} / ${totalQ}`;
+
+      const summaryText = buildEmojiSummary();
+      dom.emojiSummaryBox.textContent = summaryText;
+      dom.copyStatus.textContent = '';
+
+      dom.summaryList.innerHTML = '';
+      state.sessionQuestions.forEach((q, idx) => {
+        const card = document.createElement('div');
+        card.className =
+          'rounded-2xl border border-emerald-500/20 bg-slate-950/60 p-4';
+
+        const top = document.createElement('div');
+        top.className = 'flex flex-wrap items-center justify-between gap-2';
+
+        const titleWrap = document.createElement('div');
+        titleWrap.className = 'flex items-center gap-2.5';
+        titleWrap.innerHTML = `
+          <span class="rounded-lg px-2 py-0.5 text-xs font-extrabold ${
+            q.won ? 'bg-emerald-500/20 text-emerald-200' : 'bg-rose-500/20 text-rose-200'
+          }">${q.won ? '✓ 正解' : '✕ 不正解'}</span>
+          <span class="text-sm font-extrabold text-white">Q${idx + 1}. ${q.answer.name}</span>
+          <span class="text-xs text-emerald-300/70">(${q.answer.position})</span>
+        `;
+
+        const pts = document.createElement('span');
+        pts.className = `text-sm font-extrabold ${q.won ? 'text-emerald-300' : 'text-emerald-300/40'}`;
+        pts.textContent = `+${q.earnedScore} pt`;
+
+        top.appendChild(titleWrap);
+        top.appendChild(pts);
+        card.appendChild(top);
+
+        const meta = document.createElement('div');
+        meta.className = 'mt-1.5 text-xs text-emerald-200/70';
+        meta.textContent = `開示クラブ: ${q.revealedCount}/${q.answer.clubs.length} · 誤答: ${q.wrongCount}回`;
+        card.appendChild(meta);
+
+        const historyChips = document.createElement('div');
+        historyChips.className = 'mt-2.5 flex flex-wrap gap-1.5';
+        q.answer.clubs.forEach((c) => {
+          const chip = document.createElement('span');
+          chip.className =
+            'rounded-lg border border-emerald-500/20 bg-emerald-950/70 px-2.5 py-1 text-[11px] text-emerald-100';
+          chip.textContent = c.years ? `${c.club} (${c.years})` : c.club;
+          historyChips.appendChild(chip);
+        });
+        card.appendChild(historyChips);
+
+        if (q.answer.source_url) {
+          const link = document.createElement('a');
+          link.href = q.answer.source_url;
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+          link.className = 'mt-2.5 inline-block text-xs font-semibold text-emerald-300 underline decoration-emerald-400/40 underline-offset-4 hover:text-emerald-200';
+          link.textContent = 'ソースを見る ↗';
+          card.appendChild(link);
+        }
+
+        dom.summaryList.appendChild(card);
+      });
+    }
+
+    function applyPool(players, label) {
+      state.pool = players;
+      state.sourceLabel = label;
+      updateSourceBanner();
+      startNewSession();
+    }
+
+    async function loadInitialPool() {
+      try {
+        const res = await fetch('./players_top5_100.json', { cache: 'no-store' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const json = await res.json();
+        const players = normalizePlayersJson(json);
+        applyPool(players, 'players_top5_100.json（自動読込）');
+      } catch {
+        applyPool(SAMPLE_PLAYERS, '内蔵サンプル（オフライン／フォールバック）');
+      }
+    }
+
+    function handleJsonText(text, label) {
+      try {
+        const parsed = JSON.parse(text);
+        const players = normalizePlayersJson(parsed);
+        dom.loaderFeedback.className = 'text-xs font-semibold text-emerald-300';
+        dom.loaderFeedback.textContent = `${players.length}名の選手データを反映しました。`;
+        applyPool(players, label);
+      } catch (err) {
+        dom.loaderFeedback.className = 'text-xs font-semibold text-rose-300';
+        dom.loaderFeedback.textContent = `読込エラー: ${err.message}`;
+      }
+    }
+
+    // イベント登録
+    dom.toggleLoaderBtn.addEventListener('click', () => {
+      dom.loaderPanel.classList.toggle('hidden');
+    });
+
+    dom.newSessionHeaderBtn.addEventListener('click', startNewSession);
+    dom.playAgainRandom5Btn.addEventListener('click', startNewSession);
+    dom.reloadFallbackBtn.addEventListener('click', () => {
+      dom.loaderFeedback.textContent = '';
+      loadInitialPool();
+    });
+
+    dom.revealClubBtn.addEventListener('click', () => {
+      const q = state.sessionQuestions[state.currentIdx];
+      if (!q || q.finished) return;
+      if (q.revealedCount < q.answer.clubs.length) {
+        q.revealedCount += 1;
+        renderQuestion();
+      }
+    });
+
+    dom.nextRoundBtn.addEventListener('click', () => {
+      if (state.currentIdx + 1 >= state.sessionQuestions.length) {
+        renderSummary();
+      } else {
+        state.currentIdx += 1;
+        renderQuestion();
+      }
+    });
+
+    dom.applyPasteBtn.addEventListener('click', () => {
+      const raw = dom.jsonPasteArea.value.trim();
+      if (!raw) {
+        dom.loaderFeedback.className = 'text-xs font-semibold text-rose-300';
+        dom.loaderFeedback.textContent = 'JSONテキストを入力してください。';
+        return;
+      }
+      handleJsonText(raw, '貼り付けJSON');
+    });
+
+    dom.jsonFileInput.addEventListener('change', async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const text = await file.text();
+      handleJsonText(text, `ファイル: ${file.name}`);
+      e.target.value = '';
+    });
+
+    dom.dropZone.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      dom.dropZone.classList.add('border-emerald-300', 'bg-emerald-900/50');
+    });
+    dom.dropZone.addEventListener('dragleave', () => {
+      dom.dropZone.classList.remove('border-emerald-300', 'bg-emerald-900/50');
+    });
+    dom.dropZone.addEventListener('drop', async (e) => {
+      e.preventDefault();
+      dom.dropZone.classList.remove('border-emerald-300', 'bg-emerald-900/50');
+      const file = e.dataTransfer?.files?.[0];
+      if (!file) return;
+      const text = await file.text();
+      handleJsonText(text, `ドロップ: ${file.name}`);
+    });
+
+    dom.copyEmojiBtn.addEventListener('click', () => {
+      const text = dom.emojiSummaryBox.textContent || '';
+      const temp = document.createElement('textarea');
+      temp.value = text;
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand('copy');
+        dom.copyStatus.textContent = 'クリップボードにコピーしました。';
+      } catch {
+        dom.copyStatus.textContent = 'コピーに失敗しました。手動で選択してください。';
+      } finally {
+        document.body.removeChild(temp);
+      }
+    });
+
+    // 起動
+    loadInitialPool();
+  </script>
+</body>
+</html>
