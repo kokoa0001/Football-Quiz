@@ -1,0 +1,460 @@
+[gemini-cod.json](https://github.com/user-attachments/files/36990534/gemini-cod.json)
+{
+  "schema_version": "2.0",
+  "as_of": "2026-12-30",
+  "count": 100,
+  "players": [
+    { "id": "p001", "name": "アーリング・ハーランド", "position": "FW", "clubs": [
+      { "club": "ブリン", "years": "2016–2017", "is_current": false, "is_reserve": false },
+      { "club": "モルデ", "years": "2017–2019", "is_current": false, "is_reserve": false },
+      { "club": "レッドブル・ザルツブルク", "years": "2019–2020", "is_current": false, "is_reserve": false },
+      { "club": "ボルシア・ドルトムント", "years": "2020–2022", "is_current": false, "is_reserve": false },
+      { "club": "マンチェスター・シティ", "years": "2022–", "is_current": true, "is_reserve": false }
+    ]},
+    { "id": "p002", "name": "ケヴィン・デ・ブライネ", "position": "MF", "clubs": [
+      { "club": "KRCヘンク", "years": "2008–2012", "is_current": false, "is_reserve": false },
+      { "club": "チェルシー", "years": "2012–2014", "is_current": false, "is_reserve": false },
+      { "club": "VfLヴォルフスブルク", "years": "2014–2015", "is_current": false, "is_reserve": false },
+      { "club": "マンチェスター・シティ", "years": "2015–", "is_current": true, "is_reserve": false }
+    ]},
+    { "id": "p003", "name": "モハメド・サラー", "position": "FW", "clubs": [
+      { "club": "FCバーゼル", "years": "2012–2014", "is_current": false, "is_reserve": false },
+      { "club": "チェルシー", "years": "2014–2016", "is_current": false, "is_reserve": false },
+      { "club": "ASローマ", "years": "2015–2017", "is_current": false, "is_reserve": false },
+      { "club": "リヴァプール", "years": "2017–", "is_current": true, "is_reserve": false }
+    ]},
+    { "id": "p004", "name": "ブカヨ・サカ", "position": "MF", "clubs": [
+      { "club": "アーセナル", "years": "2018–", "is_current": true, "is_reserve": false },
+      { "club": "イングランドU-21", "years": "2019", "is_current": false, "is_reserve": true }
+    ]},
+    { "id": "p005", "name": "マルティン・ウーデゴール", "position": "MF", "clubs": [
+      { "club": "ストレームスゴトセト", "years": "2014–2015", "is_current": false, "is_reserve": false },
+      { "club": "レアル・マドリード", "years": "2015–2021", "is_current": false, "is_reserve": false },
+      { "club": "レアル・ソシエダ", "years": "2019–2020", "is_current": false, "is_reserve": false },
+      { "club": "アーセナル", "years": "2021–", "is_current": true, "is_reserve": false }
+    ]},
+    { "id": "p006", "name": "ロドリ", "position": "MF", "clubs": [
+      { "club": "ビジャレアルCF", "years": "2015–2018", "is_current": false, "is_reserve": false },
+      { "club": "アトレティコ・マドリード", "years": "2018–2019", "is_current": false, "is_reserve": false },
+      { "club": "マンチェスター・シティ", "years": "2019–", "is_current": true, "is_reserve": false }
+    ]},
+    { "id": "p007", "name": "フィル・フォーデン", "position": "MF", "clubs": [
+      { "club": "マンチェスター・シティ", "years": "2017–", "is_current": true, "is_reserve": false },
+      { "club": "マンチェスター・シティU-21", "years": "2017–2018", "is_current": false, "is_reserve": true }
+    ]},
+    { "id": "p008", "name": "コール・パーマー", "position": "MF", "clubs": [
+      { "club": "マンチェスター・シティ", "years": "2020–2023", "is_current": false, "is_reserve": false },
+      { "club": "チェルシー", "years": "2023–", "is_current": true, "is_reserve": false }
+    ]},
+    { "id": "p009", "name": "デクラン・ライス", "position": "MF", "clubs": [
+      { "club": "ウェストハム・ユナイテッド", "years": "2017–2023", "is_current": false, "is_reserve": false },
+      { "club": "アーセナル", "years": "2023–", "is_current": true, "is_reserve": false }
+    ]},
+    { "id": "p010", "name": "ブルーノ・フェルナンデス", "position": "MF", "clubs": [
+      { "club": "ウディネーゼ", "years": "2013–2016", "is_current": false, "is_reserve": false },
+      { "club": "サンプドリア", "years": "2016–2017", "is_current": false, "is_reserve": false },
+      { "club": "スポルティングCP", "years": "2017–2020", "is_current": false, "is_reserve": false },
+      { "club": "マンチェスター・ユナイテッド", "years": "2020–", "is_current": true, "is_reserve": false }
+    ]},
+    { "id": "p011", "name": "アレクサンデル・イサク", "position": "FW", "clubs": [
+      { "club": "ボルシア・ドルトムント", "years": "2017–2019", "is_current": false, "is_reserve": false },
+      { "club": "レアル・ソシエダ", "years": "2019–2022", "is_current": false, "is_reserve": false },
+      { "club": "ニューカッスル・ユナイテッド", "years": "2022–2025", "is_current": false, "is_reserve": false },
+      { "club": "リヴァプール", "years": "2025–", "is_current": true, "is_reserve": false }
+    ]},
+    { "id": "p012", "name": "フロリアン・ヴィルツ", "position": "MF", "clubs": [
+      { "club": "バイエル・レバークーゼン", "years": "2020–2025", "is_current": false, "is_reserve": false },
+      { "club": "リヴァプール", "years": "2025–", "is_current": true, "is_reserve": false }
+    ]},
+    { "id": "p013", "name": "ジュード・ベリンガム", "position": "MF", "clubs": [
+      { "club": "バーミンガム・シティ", "years": "2019–2020", "is_current": false, "is_reserve": false },
+      { "club": "ボルシア・ドルトムント", "years": "2020–2023", "is_current": false, "is_reserve": false },
+      { "club": "レアル・マドリード", "years": "2023–", "is_current": true, "is_reserve": false }
+    ]},
+    { "id": "p014", "name": "キリアン・エムバペ", "position": "FW", "clubs": [
+      { "club": "ASモナコ", "years": "2015–2018", "is_current": false, "is_reserve": false },
+      { "club": "パリ・サンジェルマン", "years": "2017–2024", "is_current": false, "is_reserve": false },
+      { "club": "レアル・マドリード", "years": "2024–", "is_current": true, "is_reserve": false }
+    ]},
+    { "id": "p015", "name": "ヴィニシウス・ジュニオール", "position": "FW", "clubs": [
+      { "club": "CRフラメンゴ", "years": "2017–2018", "is_current": false, "is_reserve": false },
+      { "club": "レアル・マドリード", "years": "2018–", "is_current": true, "is_reserve": false }
+    ]},
+    { "id": "p016", "name": "ラミン・ヤマル", "position": "FW", "clubs": [
+      { "club": "FCバルセロナB", "years": "2023", "is_current": false, "is_reserve": true },
+      { "club": "FCバルセロナ", "years": "2023–", "is_current": true, "is_reserve": false }
+    ]},
+    { "id": "p017", "name": "ペドリ", "position": "MF", "clubs": [
+      { "club": "UDラス・パルマス", "years": "2019–2020", "is_current": false, "is_reserve": false },
+      { "club": "FCバルセロナ", "years": "2020–", "is_current": true, "is_reserve": false }
+    ]},
+    { "id": "p018", "name": "ガビ", "position": "MF", "clubs": [
+      { "club": "FCバルセロナB", "years": "2020–2021", "is_current": false, "is_reserve": true },
+      { "club": "FCバルセロナ", "years": "2021–", "is_current": true, "is_reserve": false }
+    ]},
+    { "id": "p019", "name": "フェデリコ・バルベルデ", "position": "MF", "clubs": [
+      { "club": "デポルティーボ・ラ・コルーニャ", "years": "2017–2018", "is_current": false, "is_reserve": false },
+      { "club": "レアル・マドリード", "years": "2018–", "is_current": true, "is_reserve": false }
+    ]},
+    { "id": "p020", "name": "アントワーヌ・グリーズマン", "position": "FW", "clubs": [
+      { "club": "レアル・ソシエダ", "years": "2009–2014", "is_current": false, "is_reserve": false },
+      { "club": "アトレティコ・マドリード", "years": "2014–2019", "is_current": false, "is_reserve": false },
+      { "club": "FCバルセロナ", "years": "2019–2022", "is_current": false, "is_reserve": false },
+      { "club": "アトレティコ・マドリード", "years": "2021–", "is_current": true, "is_reserve": false }
+    ]},
+    { "id": "p021", "name": "ロベルト・レヴァンドフスキ", "position": "FW", "clubs": [
+      { "club": "ボルシア・ドルトムント", "years": "2010–2014", "is_current": false, "is_reserve": false },
+      { "club": "バイエルン・ミュンヘン", "years": "2014–2022", "is_current": false, "is_reserve": false },
+      { "club": "FCバルセロナ", "years": "2022–", "is_current": true, "is_reserve": false }
+    ]},
+    { "id": "p022", "name": "ラフィーニャ", "position": "FW", "clubs": [
+      { "club": "スタッド・レンヌ", "years": "2019–2020", "is_current": false, "is_reserve": false },
+      { "club": "リーズ・ユナイテッド", "years": "2020–2022", "is_current": false, "is_reserve": false },
+      { "club": "FCバルセロナ", "years": "2022–", "is_current": true, "is_reserve": false }
+    ]},
+    { "id": "p023", "name": "ニコ・ウィリアムズ", "position": "FW", "clubs": [
+      { "club": "ビルバオ・アスレティック", "years": "2020–2021", "is_current": false, "is_reserve": true },
+      { "club": "アスレティック・ビルバオ", "years": "2021–", "is_current": true, "is_reserve": false }
+    ]},
+    { "id": "p024", "name": "フリアン・アルバレス", "position": "FW", "clubs": [
+      { "club": "リーベル・プレート", "years": "2018–2022", "is_current": false, "is_reserve": false },
+      { "club": "マンチェスター・シティ", "years": "2022–2024", "is_current": false, "is_reserve": false },
+      { "club": "アトレティコ・マドリード", "years": "2024–", "is_current": true, "is_reserve": false }
+    ]},
+    { "id": "p025", "name": "ハリー・ケイン", "position": "FW", "clubs": [
+      { "club": "トッテナム・ホットスパー", "years": "2009–2023", "is_current": false, "is_reserve": false },
+      { "club": "バイエルン・ミュンヘン", "years": "2023–", "is_current": true, "is_reserve": false }
+    ]},
+    { "id": "p026", "name": "ジャマル・ムシアラ", "position": "MF", "clubs": [
+      { "club": "バイエルン・ミュンヘンII", "years": "2020", "is_current": false, "is_reserve": true },
+      { "club": "バイエルン・ミュンヘン", "years": "2020–", "is_current": true, "is_reserve": false }
+    ]},
+    { "id": "p027", "name": "ヨシュア・キミッヒ", "position": "MF", "clubs": [
+      { "club": "RBライプツィヒ", "years": "2013–2015", "is_current": false, "is_reserve": false },
+      { "club": "バイエルン・ミュンヘン", "years": "2015–", "is_current": true, "is_reserve": false }
+    ]},
+    { "id": "p028", "name": "ニコ・シュロッターベック", "position": "DF", "clubs": [
+      { "club": "SCフライブルク", "years": "2019–2022", "is_current": false, "is_reserve": false },
+      { "club": "ボルシア・ドルトムント", "years": "2022–", "is_current": true, "is_reserve": false }
+    ]},
+    { "id": "p029", "name": "グレゴール・コベル", "position": "GK", "clubs": [
+      { "club": "VfBシュトゥットガルト", "years": "2019–2021", "is_current": false, "is_reserve": false },
+      { "club": "ボルシア・ドルトムント", "years": "2021–", "is_current": true, "is_reserve": false }
+    ]},
+    { "id": "p030", "name": "シャビ・シモンズ", "position": "MF", "clubs": [
+      { "club": "PSVアイントホーフェン", "years": "2022–2023", "is_current": false, "is_reserve": false },
+      { "club": "RBライプツィヒ", "years": "2023–", "is_current": true, "is_reserve": false }
+    ]},
+    { "id": "p031", "name": "オマル・マルムシュ", "position": "FW", "clubs": [
+      { "club": "VfLヴォルフスブルク", "years": "2020–2023", "is_current": false, "is_reserve": false },
+      { "club": "アイントラハト・フランクフルト", "years": "2023–2025", "is_current": false, "is_reserve": false },
+      { "club": "マンチェスター・シティ", "years": "2025–", "is_current": true, "is_reserve": false }
+    ]},
+    { "id": "p032", "name": "ラウタロ・マルティネス", "position": "FW", "clubs": [
+      { "club": "ラシン・クラブ", "years": "2015–2018", "is_current": false, "is_reserve": false },
+      { "club": "インテル・ミラノ", "years": "2018–", "is_current": true, "is_reserve": false }
+    ]},
+    { "id": "p033", "name": "ニコロ・バレッラ", "position": "MF", "clubs": [
+      { "club": "カリアリ・カルチョ", "years": "2014–2020", "is_current": false, "is_reserve": false },
+      { "club": "インテル・ミラノ", "years": "2019–", "is_current": true, "is_reserve": false }
+    ]},
+    { "id": "p034", "name": "アレッサンドロ・バストーニ", "position": "DF", "clubs": [
+      { "club": "パルマ・カルチョ", "years": "2018–2019", "is_current": false, "is_reserve": false },
+      { "club": "インテル・ミラノ", "years": "2017–", "is_current": true, "is_reserve": false }
+    ]},
+    { "id": "p035", "name": "ラファエル・レオン", "position": "FW", "clubs": [
+      { "club": "LOSCリール", "years": "2018–2019", "is_current": false, "is_reserve": false },
+      { "club": "ACミラン", "years": "2019–", "is_current": true, "is_reserve": false }
+    ]},
+    { "id": "p036", "name": "テオ・エルナンデス", "position": "DF", "clubs": [
+      { "club": "レアル・マドリード", "years": "2017–2019", "is_current": false, "is_reserve": false },
+      { "club": "ACミラン", "years": "2019–", "is_current": true, "is_reserve": false }
+    ]},
+    { "id": "p037", "name": "クヴィチャ・クヴァラツヘリア", "position": "FW", "clubs": [
+      { "club": "SSCナポリ", "years": "2022–2025", "is_current": false, "is_reserve": false },
+      { "club": "パリ・サンジェルマン", "years": "2025–", "is_current": true, "is_reserve": false }
+    ]},
+    { "id": "p038", "name": "ドゥシャン・ヴラホヴィッチ", "position": "FW", "clubs": [
+      { "club": "ACFフィオレンティーナ", "years": "2018–2022", "is_current": false, "is_reserve": false },
+      { "club": "ユヴェントスFC", "years": "2022–", "is_current": true, "is_reserve": false }
+    ]},
+    { "id": "p039", "name": "パウロ・ディバラ", "position": "FW", "clubs": [
+      { "club": "ユヴェントスFC", "years": "2015–2022", "is_current": false, "is_reserve": false },
+      { "club": "ASローマ", "years": "2022–", "is_current": true, "is_reserve": false }
+    ]},
+    { "id": "p040", "name": "ジャンルイジ・ドンナルンマ", "position": "GK", "clubs": [
+      { "club": "ACミラン", "years": "2015–2021", "is_current": false, "is_reserve": false },
+      { "club": "パリ・サンジェルマン", "years": "2021–", "is_current": true, "is_reserve": false }
+    ]},
+    { "id": "p041", "name": "ウスマン・デンベレ", "position": "FW", "clubs": [
+      { "club": "ボルシア・ドルトムント", "years": "2016–2017", "is_current": false, "is_reserve": false },
+      { "club": "FCバルセロナ", "years": "2017–2023", "is_current": false, "is_reserve": false },
+      { "club": "パリ・サンジェルマン", "years": "2023–", "is_current": true, "is_reserve": false }
+    ]},
+    { "id": "p042", "name": "ブラッドリー・バルコラ", "position": "FW", "clubs": [
+      { "club": "オリンピック・リヨン", "years": "2021–2023", "is_current": false, "is_reserve": false },
+      { "club": "パリ・サンジェルマン", "years": "2023–", "is_current": true, "is_reserve": false }
+    ]},
+    { "id": "p043", "name": "ウォーレン・ザイール＝エメリ", "position": "MF", "clubs": [
+      { "club": "パリ・サンジェルマン", "years": "2022–", "is_current": true, "is_reserve": false },
+      { "club": "フランスU-21", "years": "2023", "is_current": false, "is_reserve": true }
+    ]},
+    { "id": "p044", "name": "デジレ・ドゥエ", "position": "MF", "clubs": [
+      { "club": "スタッド・レンヌ", "years": "2022–2024", "is_current": false, "is_reserve": false },
+      { "club": "パリ・サンジェルマン", "years": "2024–", "is_current": true, "is_reserve": false }
+    ]},
+    { "id": "p045", "name": "アクラフ・ハキミ", "position": "DF", "clubs": [
+      { "club": "ボルシア・ドルトムント", "years": "2018–2020", "is_current": false, "is_reserve": false },
+      { "club": "インテル・ミラノ", "years": "2020–2021", "is_current": false, "is_reserve": false },
+      { "club": "パリ・サンジェルマン", "years": "2021–", "is_current": true, "is_reserve": false }
+    ]},
+    { "id": "p046", "name": "遠藤航", "position": "MF", "clubs": [
+      { "club": "湘南ベルマーレ", "years": "2010–2015", "is_current": false, "is_reserve": false },
+      { "club": "浦和レッズ", "years": "2016–2018", "is_current": false, "is_reserve": false },
+      { "club": "VfBシュトゥットガルト", "years": "2019–2023", "is_current": false, "is_reserve": false },
+      { "club": "リヴァプール", "years": "2023–", "is_current": true, "is_reserve": false }
+    ]},
+    { "id": "p047", "name": "三笘薫", "position": "MF", "clubs": [
+      { "club": "川崎フロンターレ", "years": "2018–2021", "is_current": false, "is_reserve": false },
+      { "club": "ロイヤル・ユニオン・サン＝ジロワーズ", "years": "2021–2022", "is_current": false, "is_reserve": false },
+      { "club": "ブライトン・アンド・ホーヴ・アルビオン", "years": "2021–", "is_current": true, "is_reserve": false }
+    ]},
+    { "id": "p048", "name": "鎌田大地", "position": "MF", "clubs": [
+      { "club": "サガン鳥栖", "years": "2015–2017", "is_current": false, "is_reserve": false },
+      { "club": "アイントラハト・フランクフルト", "years": "2017–2023", "is_current": false, "is_reserve": false },
+      { "club": "SSラツィオ", "years": "2023–2024", "is_current": false, "is_reserve": false },
+      { "club": "クリスタル・パレス", "years": "2024–", "is_current": true, "is_reserve": false }
+    ]},
+    { "id": "p049", "name": "久保建英", "position": "MF", "clubs": [
+      { "club": "FC東京", "years": "2016–2019", "is_current": false, "is_reserve": false },
+      { "club": "RCDマジョルカ", "years": "2019–2020", "is_current": false, "is_reserve": false },
+      { "club": "ビジャレアルCF", "years": "2020–2021", "is_current": false, "is_reserve": false },
+      { "club": "レアル・ソシエダ", "years": "2022–", "is_current": true, "is_reserve": false }
+    ]},
+    { "id": "p050", "name": "南野拓実", "position": "MF", "clubs": [
+      { "club": "セレッソ大阪", "years": "2012–2015", "is_current": false, "is_reserve": false },
+      { "club": "レッドブル・ザルツブルク", "years": "2015–2020", "is_current": false, "is_reserve": false },
+      { "club": "リヴァプール", "years": "2020–2022", "is_current": false, "is_reserve": false },
+      { "club": "ASモナコ", "years": "2022–", "is_current": true, "is_reserve": false }
+    ]},
+    { "id": "p051", "name": "伊藤洋輝", "position": "DF", "clubs": [
+      { "club": "ジュビロ磐田", "years": "2018–2022", "is_current": false, "is_reserve": false },
+      { "club": "VfBシュトゥットガルト", "years": "2021–2024", "is_current": false, "is_reserve": false },
+      { "club": "バイエルン・ミュンヘン", "years": "2024–", "is_current": true, "is_reserve": false }
+    ]},
+    { "id": "p052", "name": "堂安律", "position": "MF", "clubs": [
+      { "club": "ガンバ大阪", "years": "2015–2017", "is_current": false, "is_reserve": false },
+      { "club": "PSVアイントホーフェン", "years": "2019–2022", "is_current": false, "is_reserve": false },
+      { "club": "SCフライブルク", "years": "2022–2025", "is_current": false, "is_reserve": false },
+      { "club": "アイントラハト・フランクフルト", "years": "2025–", "is_current": true, "is_reserve": false }
+    ]},
+    { "id": "p053", "name": "菅原由勢", "position": "DF", "clubs": [
+      { "club": "名古屋グランパス", "years": "2018–2020", "is_current": false, "is_reserve": false },
+      { "club": "AZアルクマール", "years": "2019–2024", "is_current": false, "is_reserve": false },
+      { "club": "サウサンプトン", "years": "2024–2025", "is_current": false, "is_reserve": false },
+      { "club": "ヴェルダー・ブレーメン", "years": "2025–", "is_current": true, "is_reserve": false }
+    ]},
+    { "id": "p054", "name": "佐野海舟", "position": "MF", "clubs": [
+      { "club": "鹿島アントラーズ", "years": "2023–2024", "is_current": false, "is_reserve": false },
+      { "club": "1.FSVマインツ05", "years": "2024–", "is_current": true, "is_reserve": false }
+    ]},
+    { "id": "p055", "name": "鈴木彩艶", "position": "GK", "clubs": [
+      { "club": "浦和レッズ", "years": "2019–2023", "is_current": false, "is_reserve": false },
+      { "club": "パルマ・カルチョ", "years": "2024–2026", "is_current": false, "is_reserve": false },
+      { "club": "アストン・ヴィラ", "years": "2026–", "is_current": true, "is_reserve": false }
+    ]},
+    { "id": "p056", "name": "香川真司", "position": "MF", "clubs": [
+      { "club": "セレッソ大阪", "years": "2006–2010", "is_current": false, "is_reserve": false },
+      { "club": "ボルシア・ドルトムント", "years": "2010–2012", "is_current": false, "is_reserve": false },
+      { "club": "マンチェスター・ユナイテッド", "years": "2012–2014", "is_current": false, "is_reserve": false },
+      { "club": "レアル・サラゴサ", "years": "2019–2020", "is_current": false, "is_reserve": false }
+    ]},
+    { "id": "p057", "name": "長友佑都", "position": "DF", "clubs": [
+      { "club": "FC東京", "years": "2007–2010", "is_current": false, "is_reserve": false },
+      { "club": "インテル・ミラノ", "years": "2011–2018", "is_current": false, "is_reserve": false },
+      { "club": "オリンピック・マルセイユ", "years": "2020–2021", "is_current": false, "is_reserve": false }
+    ]},
+    { "id": "p058", "name": "岡崎慎司", "position": "FW", "clubs": [
+      { "club": "VfBシュトゥットガルト", "years": "2011–2013", "is_current": false, "is_reserve": false },
+      { "club": "1.FSVマインツ05", "years": "2013–2015", "is_current": false, "is_reserve": false },
+      { "club": "レスター・シティ", "years": "2015–2019", "is_current": false, "is_reserve": false }
+    ]},
+    { "id": "p059", "name": "中田英寿", "position": "MF", "clubs": [
+      { "club": "ペルージャ", "years": "1998–2000", "is_current": false, "is_reserve": false },
+      { "club": "ASローマ", "years": "2000–2001", "is_current": false, "is_reserve": false },
+      { "club": "パルマ", "years": "2001–2004", "is_current": false, "is_reserve": false }
+    ]},
+    { "id": "p060", "name": "吉田麻也", "position": "DF", "clubs": [
+      { "club": "サウサンプトン", "years": "2012–2020", "is_current": false, "is_reserve": false },
+      { "club": "UCサンプドリア", "years": "2020–2022", "is_current": false, "is_reserve": false },
+      { "club": "シャルケ04", "years": "2022–2023", "is_current": false, "is_reserve": false }
+    ]},
+    { "id": "p061", "name": "ヴィクトル・ギェケレシュ", "position": "FW", "clubs": [
+      { "club": "コヴェントリー・シティ", "years": "2021–2023", "is_current": false, "is_reserve": false },
+      { "club": "スポルティングCP", "years": "2023–2025", "is_current": false, "is_reserve": false }
+    ]},
+    { "id": "p062", "name": "ベンヤミン・シェシュコ", "position": "FW", "clubs": [
+      { "club": "レッドブル・ザルツブルク", "years": "2019–2023", "is_current": false, "is_reserve": false },
+      { "club": "RBライプツィヒ", "years": "2023–", "is_current": true, "is_reserve": false }
+    ]},
+    { "id": "p063", "name": "マーカス・ラッシュフォード", "position": "FW", "clubs": [
+      { "club": "マンチェスター・ユナイテッド", "years": "2015–", "is_current": true, "is_reserve": false },
+      { "club": "アストン・ヴィラ", "years": "2025", "is_current": false, "is_reserve": false }
+    ]},
+    { "id": "p064", "name": "エンソ・フェルナンデス", "position": "MF", "clubs": [
+      { "club": "SLベンフィカ", "years": "2022–2023", "is_current": false, "is_reserve": false },
+      { "club": "チェルシー", "years": "2023–", "is_current": true, "is_reserve": false }
+    ]},
+    { "id": "p065", "name": "モイセス・カイセド", "position": "MF", "clubs": [
+      { "club": "ブライトン・アンド・ホーヴ・アルビオン", "years": "2021–2023", "is_current": false, "is_reserve": false },
+      { "club": "チェルシー", "years": "2023–", "is_current": true, "is_reserve": false }
+    ]},
+    { "id": "p066", "name": "ウィリアム・サリバ", "position": "DF", "clubs": [
+      { "club": "オリンピック・マルセイユ", "years": "2021–2022", "is_current": false, "is_reserve": false },
+      { "club": "アーセナル", "years": "2019–", "is_current": true, "is_reserve": false }
+    ]},
+    { "id": "p067", "name": "アリソン・ベッカー", "position": "GK", "clubs": [
+      { "club": "ASローマ", "years": "2016–2018", "is_current": false, "is_reserve": false },
+      { "club": "リヴァプール", "years": "2018–", "is_current": true, "is_reserve": false }
+    ]},
+    { "id": "p068", "name": "エデルソン", "position": "GK", "clubs": [
+      { "club": "SLベンフィカ", "years": "2015–2017", "is_current": false, "is_reserve": false },
+      { "club": "マンチェスター・シティ", "years": "2017–", "is_current": true, "is_reserve": false }
+    ]},
+    { "id": "p069", "name": "ティボ・クルトワ", "position": "GK", "clubs": [
+      { "club": "アトレティコ・マドリード", "years": "2011–2014", "is_current": false, "is_reserve": false },
+      { "club": "チェルシー", "years": "2014–2018", "is_current": false, "is_reserve": false },
+      { "club": "レアル・マドリード", "years": "2018–", "is_current": true, "is_reserve": false }
+    ]},
+    { "id": "p070", "name": "マルク＝アンドレ・テア・シュテーゲン", "position": "GK", "clubs": [
+      { "club": "ボルシアMG", "years": "2010–2014", "is_current": false, "is_reserve": false },
+      { "club": "FCバルセロナ", "years": "2014–", "is_current": true, "is_reserve": false }
+    ]},
+    { "id": "p071", "name": "アントニオ・リュディガー", "position": "DF", "clubs": [
+      { "club": "ASローマ", "years": "2015–2017", "is_current": false, "is_reserve": false },
+      { "club": "チェルシー", "years": "2017–2022", "is_current": false, "is_reserve": false },
+      { "club": "レアル・マドリード", "years": "2022–", "is_current": true, "is_reserve": false }
+    ]},
+    { "id": "p072", "name": "ダヨ・ウパメカノ", "position": "DF", "clubs": [
+      { "club": "RBライプツィヒ", "years": "2017–2021", "is_current": false, "is_reserve": false },
+      { "club": "バイエルン・ミュンヘン", "years": "2021–", "is_current": true, "is_reserve": false }
+    ]},
+    { "id": "p073", "name": "クリスティアン・プリシッチ", "position": "MF", "clubs": [
+      { "club": "ボルシア・ドルトムント", "years": "2016–2019", "is_current": false, "is_reserve": false },
+      { "club": "チェルシー", "years": "2019–2023", "is_current": false, "is_reserve": false },
+      { "club": "ACミラン", "years": "2023–", "is_current": true, "is_reserve": false }
+    ]},
+    { "id": "p074", "name": "アドリアン・ラビオ", "position": "MF", "clubs": [
+      { "club": "パリ・サンジェルマン", "years": "2012–2019", "is_current": false, "is_reserve": false },
+      { "club": "ユヴェントスFC", "years": "2019–2024", "is_current": false, "is_reserve": false },
+      { "club": "オリンピック・マルセイユ", "years": "2024–", "is_current": true, "is_reserve": false }
+    ]},
+    { "id": "p075", "name": "マッテオ・グエンドゥジ", "position": "MF", "clubs": [
+      { "club": "アーセナル", "years": "2018–2022", "is_current": false, "is_reserve": false },
+      { "club": "オリンピック・マルセイユ", "years": "2021–2023", "is_current": false, "is_reserve": false },
+      { "club": "SSラツィオ", "years": "2023–", "is_current": true, "is_reserve": false }
+    ]},
+    { "id": "p076", "name": "ルカ・モドリッチ", "position": "MF", "clubs": [
+      { "club": "トッテナム・ホットスパー", "years": "2008–2012", "is_current": false, "is_reserve": false },
+      { "club": "レアル・マドリード", "years": "2012–", "is_current": true, "is_reserve": false }
+    ]},
+    { "id": "p077", "name": "トニ・クロース", "position": "MF", "clubs": [
+      { "club": "バイエルン・ミュンヘン", "years": "2007–2014", "is_current": false, "is_reserve": false },
+      { "club": "レアル・マドリード", "years": "2014–2024", "is_current": false, "is_reserve": false }
+    ]},
+    { "id": "p078", "name": "イルカイ・ギュンドアン", "position": "MF", "clubs": [
+      { "club": "ボルシア・ドルトムント", "years": "2011–2016", "is_current": false, "is_reserve": false },
+      { "club": "マンチェスター・シティ", "years": "2016–2023", "is_current": false, "is_reserve": false },
+      { "club": "FCバルセロナ", "years": "2023–2024", "is_current": false, "is_reserve": false }
+    ]},
+    { "id": "p079", "name": "ベルナルド・シウバ", "position": "MF", "clubs": [
+      { "club": "ASモナコ", "years": "2014–2017", "is_current": false, "is_reserve": false },
+      { "club": "マンチェスター・シティ", "years": "2017–", "is_current": true, "is_reserve": false }
+    ]},
+    { "id": "p080", "name": "ジャック・グリーリッシュ", "position": "MF", "clubs": [
+      { "club": "アストン・ヴィラ", "years": "2014–2021", "is_current": false, "is_reserve": false },
+      { "club": "マンチェスター・シティ", "years": "2021–", "is_current": true, "is_reserve": false }
+    ]},
+    { "id": "p081", "name": "コディ・ガクポ", "position": "FW", "clubs": [
+      { "club": "PSVアイントホーフェン", "years": "2018–2023", "is_current": false, "is_reserve": false },
+      { "club": "リヴァプール", "years": "2023–", "is_current": true, "is_reserve": false }
+    ]},
+    { "id": "p082", "name": "ルイス・ディアス", "position": "FW", "clubs": [
+      { "club": "FCポルト", "years": "2019–2022", "is_current": false, "is_reserve": false },
+      { "club": "リヴァプール", "years": "2022–", "is_current": true, "is_reserve": false }
+    ]},
+    { "id": "p083", "name": "アレクシス・マック・アリスター", "position": "MF", "clubs": [
+      { "club": "ブライトン・アンド・ホーヴ・アルビオン", "years": "2019–2023", "is_current": false, "is_reserve": false },
+      { "club": "リヴァプール", "years": "2023–", "is_current": true, "is_reserve": false }
+    ]},
+    { "id": "p084", "name": "クリスティアン・ロメロ", "position": "DF", "clubs": [
+      { "club": "アタランタBC", "years": "2020–2021", "is_current": false, "is_reserve": false },
+      { "club": "トッテナム・ホットスパー", "years": "2021–", "is_current": true, "is_reserve": false }
+    ]},
+    { "id": "p085", "name": "ペドロ・ポロ", "position": "DF", "clubs": [
+      { "club": "スポルティングCP", "years": "2020–2023", "is_current": false, "is_reserve": false },
+      { "club": "トッテナム・ホットスパー", "years": "2023–", "is_current": true, "is_reserve": false }
+    ]},
+    { "id": "p086", "name": "ジェレミー・フリンポン", "position": "DF", "clubs": [
+      { "club": "セルティック", "years": "2019–2021", "is_current": false, "is_reserve": false },
+      { "club": "バイエル・レバークーゼン", "years": "2021–", "is_current": true, "is_reserve": false }
+    ]},
+    { "id": "p087", "name": "グラニト・ジャカ", "position": "MF", "clubs": [
+      { "club": "アーセナル", "years": "2016–2023", "is_current": false, "is_reserve": false },
+      { "club": "バイエル・レバークーゼン", "years": "2023–", "is_current": true, "is_reserve": false }
+    ]},
+    { "id": "p088", "name": "アレックス・グリマルド", "position": "DF", "clubs": [
+      { "club": "SLベンフィカ", "years": "2016–2023", "is_current": false, "is_reserve": false },
+      { "club": "バイエル・レバークーゼン", "years": "2023–", "is_current": true, "is_reserve": false }
+    ]},
+    { "id": "p089", "name": "ヴィクター・オシムヘン", "position": "FW", "clubs": [
+      { "club": "LOSCリール", "years": "2019–2020", "is_current": false, "is_reserve": false },
+      { "club": "SSCナポリ", "years": "2020–", "is_current": true, "is_reserve": false }
+    ]},
+    { "id": "p090", "name": "フェデリコ・キエーザ", "position": "FW", "clubs": [
+      { "club": "ACFフィオレンティーナ", "years": "2016–2022", "is_current": false, "is_reserve": false },
+      { "club": "ユヴェントスFC", "years": "2020–2024", "is_current": false, "is_reserve": false },
+      { "club": "リヴァプール", "years": "2024–", "is_current": true, "is_reserve": false }
+    ]},
+    { "id": "p091", "name": "サンドロ・トナーリ", "position": "MF", "clubs": [
+      { "club": "ACミラン", "years": "2020–2023", "is_current": false, "is_reserve": false },
+      { "club": "ニューカッスル・ユナイテッド", "years": "2023–", "is_current": true, "is_reserve": false }
+    ]},
+    { "id": "p092", "name": "マルティン・スビメンディ", "position": "MF", "clubs": [
+      { "club": "レアル・ソシエダB", "years": "2018–2020", "is_current": false, "is_reserve": true },
+      { "club": "レアル・ソシエダ", "years": "2019–", "is_current": true, "is_reserve": false }
+    ]},
+    { "id": "p093", "name": "ダニ・オルモ", "position": "MF", "clubs": [
+      { "club": "RBライプツィヒ", "years": "2020–2024", "is_current": false, "is_reserve": false },
+      { "club": "FCバルセロナ", "years": "2024–", "is_current": true, "is_reserve": false }
+    ]},
+    { "id": "p094", "name": "ジュール・クンデ", "position": "DF", "clubs": [
+      { "club": "セビージャFC", "years": "2019–2022", "is_current": false, "is_reserve": false },
+      { "club": "FCバルセロナ", "years": "2022–", "is_current": true, "is_reserve": false }
+    ]},
+    { "id": "p095", "name": "ヨシュコ・グヴァルディオル", "position": "DF", "clubs": [
+      { "club": "RBライプツィヒ", "years": "2021–2023", "is_current": false, "is_reserve": false },
+      { "club": "マンチェスター・シティ", "years": "2023–", "is_current": true, "is_reserve": false }
+    ]},
+    { "id": "p096", "name": "エミリアーノ・マルティネス", "position": "GK", "clubs": [
+      { "club": "アーセナル", "years": "2012–2020", "is_current": false, "is_reserve": false },
+      { "club": "アストン・ヴィラ", "years": "2020–", "is_current": true, "is_reserve": false }
+    ]},
+    { "id": "p097", "name": "オリー・ワトキンス", "position": "FW", "clubs": [
+      { "club": "ブレントフォード", "years": "2017–2020", "is_current": false, "is_reserve": false },
+      { "club": "アストン・ヴィラ", "years": "2020–", "is_current": true, "is_reserve": false }
+    ]},
+    { "id": "p098", "name": "ハカン・チャルハノール", "position": "MF", "clubs": [
+      { "club": "ACミラン", "years": "2017–2021", "is_current": false, "is_reserve": false },
+      { "club": "インテル・ミラノ", "years": "2021–", "is_current": true, "is_reserve": false }
+    ]},
+    { "id": "p099", "name": "フェデリコ・ディマルコ", "position": "DF", "clubs": [
+      { "club": "エラス・ヴェローナ", "years": "2019–2020", "is_current": false, "is_reserve": false },
+      { "club": "インテル・ミラノ", "years": "2014–", "is_current": true, "is_reserve": false }
+    ]},
+    { "id": "p100", "name": "マイケル・オリーズ", "position": "FW", "clubs": [
+      { "club": "クリスタル・パレス", "years": "2021–2024", "is_current": false, "is_reserve": false },
+      { "club": "バイエルン・ミュンヘン", "years": "2024–", "is_current": true, "is_reserve": false }
+    ]}
+  ]
+}
